@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartFind AI - Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 25px;
+        }
+        h1 {
+            color: #243b64;
+        }
+        .claim {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+        button {
+            padding: 9px 16px;
+            margin: 8px 5px 0 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+        .approve {
+            background: green;
+        }
+        .reject {
+            background: crimson;
+        }
+    </style>
+</head>
+<body>
+
+<h1>SmartFind AI - Admin Panel</h1>
+<h2>Ownership Claims</h2>
+
+{% for claim in claims %}
+<div class="claim">
+    <h3>Claim ID: {{ claim.id }}</h3>
+    <p><b>Item ID:</b> {{ claim.item_id }}</p>
+    <p><b>Owner Name:</b> {{ claim.owner_name }}</p>
+    <p><b>Proof:</b> {{ claim.proof }}</p>
+    <p><b>Status:</b> {{ claim.status }}</p>
+
+    <form action="/admin/update-claim" method="POST">
+        <input type="hidden" name="claim_id" value="{{ claim.id }}">
+
+        <button class="approve" type="submit"
+                name="status" value="Approved">
+            Approve
+        </button>
+
+        <button class="reject" type="submit"
+                name="status" value="Rejected">
+            Reject
+        </button>
+    </form>
+</div>
+{% else %}
+<p>No ownership claims found.</p>
+{% endfor %}
+
+</body>
+</html>

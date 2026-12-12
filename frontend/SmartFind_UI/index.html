@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFind AI Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            padding: 35px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0000000c;
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .card p {
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #2563eb;
+        }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .action {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .action h3 {
+            margin-bottom: 10px;
+        }
+
+        .action p {
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🔍 SmartFind AI</h1>
+    <p>AI & Blockchain Based Lost and Found System</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome to SmartFind Dashboard</h2>
+        <p>Manage lost items, found items and AI matching in one place.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Lost Items</h3>
+            <p>Manage Reports</p>
+        </div>
+
+        <div class="card">
+            <h3>Found Items</h3>
+            <p>Manage Records</p>
+        </div>
+
+        <div class="card">
+            <h3>AI Matching</h3>
+            <p>Smart Search</p>
+        </div>
+
+        <div class="card">
+            <h3>Blockchain</h3>
+            <p>Verify Records</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Project Features</h2>
+
+        <div class="actions">
+
+            <div class="action">
+                <h3>📦 Report Lost Item</h3>
+                <p>Submit details of your missing item.</p>
+                <button onclick="window.location.href='/lost'">Open</button>
+            </div>
+
+            <div class="action">
+                <h3>🔎 Report Found Item</h3>
+                <p>Register an item found in your area.</p>
+                <button onclick="window.location.href='/found'">Open</button>
+            </div>
+
+            <div class="action">
+                <h3>🤖 AI Matching</h3>
+                <p>View possible lost and found matches.</p>
+                <button onclick="window.location.href='/match-items'">Open</button>
+            </div>
+
+            <div class="action">
+                <h3>📝 Claims Management</h3>
+                <p>Manage item ownership claims.</p>
+                <button onclick="window.location.href='/admin'">Open</button>
+            </div>
+
+            <div class="action">
+                <h3>🔗 Blockchain Verification</h3>
+                <p>Check the integrity of stored records.</p>
+                <button onclick="window.location.href='/blockchain'">Open</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    SmartFind AI | B.Tech CSE AIML Project | 2026-27
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartFind AI - Blockchain Records</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 25px;
+        }
+        h1 {
+            color: #243b64;
+        }
+        .status {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .block {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid #287a50;
+            overflow-wrap: anywhere;
+        }
+        .valid {
+            color: green;
+            font-weight: bold;
+        }
+        .invalid {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>SmartFind AI - Blockchain Records</h1>
+
+<div class="status">
+    <h2>Blockchain Integrity</h2>
+
+    {% if is_valid %}
+        <p class="valid">Blockchain is Valid</p>
+    {% else %}
+        <p class="invalid">Blockchain is Invalid</p>
+    {% endif %}
+
+    <p>Total Blocks: {{ chain|length }}</p>
+</div>
+
+{% for block in chain %}
+<div class="block">
+    <h3>Block Number: {{ block.index }}</h3>
+    <p><b>Timestamp:</b> {{ block.timestamp }}</p>
+    <p><b>Data:</b> {{ block.data }}</p>
+    <p><b>Previous Hash:</b> {{ block.previous_hash }}</p>
+    <p><b>Block Hash:</b> {{ block.hash }}</p>
+</div>
+{% endfor %}
+
+</body>
+</html>

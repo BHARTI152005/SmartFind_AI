@@ -1,0 +1,39 @@
+[
+    {
+        "index": 1,
+        "timestamp": "2026-12-07T21:02:21.258655",
+        "data": {
+            "message": "SmartFind AI Blockchain Started"
+        },
+        "previous_hash": "0",
+        "hash": "e8b634dbd1e8874e682c2807d7032f7413660a68a80527082ba259e897865292"
+    },
+    {
+        "index": 2,
+        "timestamp": "2026-12-07T21:32:00.169441",
+        "data": {
+            "event": "Lost Item Report",
+            "item_name": "Black Bag",
+            "category": "Bag",
+            "location": "College Library",
+            "date": "2026-12-07",
+            "photo": "WhatsApp Image 2026-11-25 at 9.11.00 PM.jpeg"
+        },
+        "previous_hash": "e8b634dbd1e8874e682c2807d7032f7413660a68a80527082ba259e897865292",
+        "hash": "806d00411f35aaa6f2b08f639cc6a211c7c327c0db1d1a102d246d5addffcb73"
+    },
+    {
+        "index": 3,
+        "timestamp": "2026-12-07T21:33:37.372334",
+        "data": {
+            "event": "Found Item Report",
+            "item_name": "Black Bag",
+            "category": "Bag",
+            "location": "College Library",
+            "date": "2026-12-07",
+            "photo": "WhatsApp Image 2026-11-25 at 9.11.00 PM.jpeg"
+        },
+        "previous_hash": "806d00411f35aaa6f2b08f639cc6a211c7c327c0db1d1a102d246d5addffcb73",
+        "hash": "3678b6bc879ab6a158b26ece40cee91b30cc97329c2ef738554ef955f535af1a"
+    }
+]

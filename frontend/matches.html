@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFind AI - Matching Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        header {
+            background: #173b63;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .match-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid #dbe3ec;
+        }
+
+        .match-card h3 {
+            color: #173b63;
+        }
+
+        .score {
+            color: #087443;
+            font-weight: bold;
+            background: #e1f5e9;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartFind AI</h1>
+    <p>AI-Based Lost and Found System</p>
+</header>
+
+<div class="container">
+
+    <h2>Matching Results</h2>
+
+    {% if matches %}
+        {% for item in matches %}
+
+        <div class="match-card">
+            <h3>Match Found!</h3>
+
+            <p><b>Lost Item:</b> {{ item.lost_item }}</p>
+            {% if item.lost_photo %}
+<p><b>Lost Item Photo:</b></p>
+<img src="{{ url_for('uploaded_file', filename=item.lost_photo) }}" width="120">
+{% endif %}
+
+{% if item.found_photo %}
+<p><b>Found Item Photo:</b></p>
+<img src="{{ url_for('uploaded_file', filename=item.found_photo) }}" width="120">
+{% endif %}
+            <p><b>Found Item:</b> {{ item.found_item }}</p>
+            <p><b>Lost Category:</b> {{ item.lost_category }}</p>
+<p><b>Found Category:</b> {{ item.found_category }}</p>
+
+<p><b>Lost Location:</b> {{ item.lost_location }}</p>
+<p><b>Found Location:</b> {{ item.found_location }}</p>
+
+            <p class="score">
+                Match Score: {{ item.match_score }} / 10
+               <p><b>AI Similarity:</b> {{ item.ai_score }}%</p> 
+               <p><b>Combined AI Score:</b> {{ item.combined_score }}%</p>
+               <form action="/claim-item" method="POST">
+        <input type="hidden" name="item_id" value="{{ item.found_item_id }}">
+
+    <label>Ownership Verification:</label>
+    <input type="text" name="owner_name" placeholder="Your Name" required>
+
+    <textarea name="proof" placeholder="Describe identifying details to verify ownership" required></textarea>
+
+    <button type="submit">Submit Ownership Claim</button>
+</form>
+               <p><b>Image Similarity:</b> {{ item.image_score }}%</p>
+            </p>
+        </div>
+
+        {% endfor %}
+    {% else %}
+        <p>No matching items found.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

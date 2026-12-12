@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item - SmartFind AI</title>
+</head>
+<body>
+
+    <h1>🔍 SmartFind AI</h1>
+    <h2>Report Found Item</h2>
+    <p>Enter details of the item you found.</p>
+
+    <form action="/report-found" method="POST" enctype="multipart/form-data">
+
+        <label>Item Name:</label><br>
+        <input type="text" name="item_name" required><br><br>
+
+        <label>Category:</label><br>
+        <input type="text" name="category" required><br><br>
+
+        <label>Location:</label><br>
+        <input type="text" name="location" required><br><br>
+
+        <label>Date:</label><br>
+        <input type="date" name="item_date" required><br><br>
+
+        <label>Description:</label><br>
+        <textarea name="description" required></textarea><br><br>
+
+        <label>Upload Item Photo:</label><br>
+        <input type="file" name="photo" accept="image/*" required><br><br>
+
+        <button type="submit">Submit Found Item</button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>
